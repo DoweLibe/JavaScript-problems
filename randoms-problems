@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5</title>
+<style>
+*{font-family:Roboto,Helvetica,Arial,sans-serif;}
+body{padding:10px;padding-bottom:200px;}
+.step { padding-top:30px; } 
+div { padding-bottom:10px; }
+.instructions { display:block; padding-bottom:20px; }
+input { width:60px;font-size:1em; border-radius:5px; border-color:#e5e5e5; }
+#op1, #op2 { width:40px;font-size:1.2em; }
+#formError{color:red}
+</style>
+</head>    
+<body>
+
+<h1>IT-2320 - Lab 5: Document Object Model</h1>
+<h2>Student Name: </h2>
+
+<span class="instructions"><b>Instructions:</b> Add JavaScript code to solve each problem below. Note that the script and HTML that you're going to interact with should be together right after the problem. Follow the instructions and use the DOM for each problem.</span>
+
+<!-- STEP 1 -->
+<div class="step"><b>Step 1</b> - Describe what the HTML Document Object Model is and at least 3 ways that you can use it.</div>
+<p>The HTML Document Object Model (DOM) is a structured representation of a webpage that allows JavaScript to access and change HTML elements. It treats the page as a tree of objects that can be modified while the page is running. Three ways to use the DOM include changing the content of elements, changing CSS styles, and reacting to user events like clicks or mouse movements.</p>
+
+<!-- STEP 2 -->
+<div class="step"><b>Step 2</b> - Populate the content of element with id="studentName" with your first and last name using the document object and innerHTML property.</div>
+Name: <div id="studentName"></div>
+
+<script>
+document.getElementById("studentName").innerHTML = "Liberty Dowell";
+</script>
+
+<!-- STEP 3 -->
+<div class="step"><b>Step 3</b> - Set the innerHTML of the element with id="currDate" to the current date.</div>
+<div id="currDate"></div>
+
+<script>
+document.getElementById("currDate").innerHTML = new Date().toDateString();
+</script>
+
+<!-- STEP 4 -->
+<div class="step"><b>Step 4</b> - Change the font color for id="hello" to green using the style.color property.</div>
+<div id="hello">hello, world!</div>
+
+<script>
+document.getElementById("hello").style.color = "green";
+</script>
+
+<!-- STEP 5 -->
+<div class="step"><b>Step 5</b> - When a user clicks the button displaying the value "Click Me", change the value to "Clicked!" Use the clickMe() function. Attach it to the onclick event for the button.</div>
+<button id="btnClick">Click Me</button>
+
+<script>
+document.getElementById("btnClick").onclick = clickMe;
+
+function clickMe() {
+  document.getElementById("btnClick").value = "Clicked!";
+}
+</script>
+
+<!-- STEP 6 -->
+<div class="step"><b>Step 6</b> - When a user scrolls their mouse over the element with id="mouseEvent", display mouseover! in the element. When the mouse is no longer over the element, it should go back to "No mouseover".</div>
+<div id="mouseEvent">No mouseover</div>
+
+<script>
+let box = document.getElementById("mouseEvent");
+
+box.onmouseover = function() {
+  box.innerHTML = "mouseover!";
+};
+
+box.onmouseout = function() {
+  box.innerHTML = "No mouseover";
+};
+</script>
+
+<!-- STEP 7 -->
+<div class="step"><b>Step 7</b> - Validate the form...</div>
+
+<span id="formError"></span>
+
+<form id="formAdd" method="get" action="sum.php">
+  <input type="text" name="op1" id="op1" value=""> + 
+  <input type="text" name="op2" id="op2" value=""> &nbsp;&nbsp;
+  <input type="submit" value="Add">
+</form>
+
+<script>
+document.getElementById("formAdd").onsubmit = checkForm;
+
+function checkForm() {
+  let op1 = document.getElementById("op1").value;
+  let op2 = document.getElementById("op2").value;
+  let error = document.getElementById("formError");
+  error.innerHTML = "";
+
+  if (op1 === "" || op2 === "") {
+    error.innerHTML = "Both values are required.";
+    return false;
+  }
+
+  if (isNaN(op1) || isNaN(op2)) {
+    error.innerHTML = "Both values must be numeric.";
+    return false;
+  }
+
+  op1 = Number(op1);
+  op2 = Number(op2);
+
+  if (!Number.isInteger(op1) || !Number.isInteger(op2)) {
+    error.innerHTML = "Both values must be integers.";
+    return false;
+  }
+
+  if (op1 < 1 || op1 > 10 || op2 < 1 || op2 > 10) {
+    error.innerHTML = "Both values must be between 1 and 10.";
+    return false;
+  }
+
+  return true;
+}
+</script>
+
+<!-- STEP 8 -->
+<div class="step"><b>Step 8</b> - Use getElementsByTagName...</div>
+
+<script>
+let divs = document.getElementsByTagName("div");
+
+for (let i = 0; i < divs.length; i++) {
+  divs[i].style.color = "green";
+}
+</script>
+
+<!-- STEP 9 -->
+<div class="step"><b>Step 9</b> - Retrieve the body element and append a div element...</div>
+
+<script>
+let newDiv = document.createElement("div");
+newDiv.innerHTML = "The end...";
+document.body.appendChild(newDiv);
+</script>
+
+</body>
+</html>
